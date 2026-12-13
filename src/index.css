@@ -1,0 +1,105 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --khmer-app-font: 'Noto Sans Khmer';
+  }
+
+  body {
+    font-family: 'DM Sans', var(--khmer-app-font), 'Noto Sans Khmer', sans-serif;
+    background-color: #0A0B0F;
+    color: #F1F5F9;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Plus Jakarta Sans', var(--khmer-app-font), 'Noto Sans Khmer', sans-serif;
+  }
+
+  .font-mono, .tabular-nums {
+    font-family: 'JetBrains Mono', monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.kh-font-noto { font-family: 'Plus Jakarta Sans', 'Noto Sans Khmer', sans-serif; }
+.kh-font-kantumruy { font-family: 'Plus Jakarta Sans', 'Kantumruy Pro', sans-serif; }
+.kh-font-battambang { font-family: 'Plus Jakarta Sans', 'Battambang', sans-serif; }
+.kh-font-moul { font-family: 'Plus Jakarta Sans', 'Moul', serif; font-weight: 400; }
+.kh-font-moulpali { font-family: 'Plus Jakarta Sans', 'Moulpali', serif; font-weight: 400; }
+.kh-font-koulen { font-family: 'Plus Jakarta Sans', 'Koulen', sans-serif; font-weight: 400; letter-spacing: 0.01em; }
+.kh-font-bayon { font-family: 'Plus Jakarta Sans', 'Bayon', sans-serif; font-weight: 400; }
+.kh-font-koh { font-family: 'Plus Jakarta Sans', 'Koh Santepheap', sans-serif; }
+.kh-font-hanuman { font-family: 'Plus Jakarta Sans', 'Hanuman', serif; }
+.kh-font-siemreap { font-family: 'Plus Jakarta Sans', 'Siemreap', sans-serif; }
+.kh-font-chenla { font-family: 'Plus Jakarta Sans', 'Chenla', sans-serif; }
+.kh-font-nokora { font-family: 'Plus Jakarta Sans', 'Nokora', sans-serif; }
+.kh-font-dangrek { font-family: 'Plus Jakarta Sans', 'Dangrek', sans-serif; }
+.kh-font-bokor { font-family: 'Plus Jakarta Sans', 'Bokor', serif; font-weight: 400; }
+.kh-font-content { font-family: 'Plus Jakarta Sans', 'Content', sans-serif; }
+.kh-font-fasthand { font-family: 'Plus Jakarta Sans', 'Fasthand', cursive; font-weight: 400; }
+.kh-font-freehand { font-family: 'Plus Jakarta Sans', 'Freehand', cursive; font-weight: 400; }
+.kh-font-khmer { font-family: 'Plus Jakarta Sans', 'Khmer', sans-serif; }
+.kh-font-metal { font-family: 'Plus Jakarta Sans', 'Metal', sans-serif; font-weight: 400; }
+.kh-font-odor { font-family: 'Plus Jakarta Sans', 'Odor Mean Chey', serif; font-weight: 400; }
+.kh-font-preahvihear { font-family: 'Plus Jakarta Sans', 'Preahvihear', sans-serif; }
+.kh-font-suwannaphum { font-family: 'Plus Jakarta Sans', 'Suwannaphum', serif; }
+.kh-font-taprom { font-family: 'Plus Jakarta Sans', 'Taprom', serif; font-weight: 400; }
+
+/* Official Google Sign-In Material Button Styling */
+.gsi-material-button {
+  -moz-user-select: none;
+  -webkit-user-select: none;
+  -ms-user-select: none;
+  -webkit-appearance: none;
+  background-color: #ffffff;
+  background-image: none;
+  border: 1px solid #dadce0;
+  border-radius: 10px;
+  box-sizing: border-box;
+  color: #1f1f1f;
+  cursor: pointer;
+  font-family: 'Plus Jakarta Sans', 'Noto Sans Khmer', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  height: 46px;
+  letter-spacing: 0.15px;
+  outline: none;
+  overflow: hidden;
+  padding: 0 20px;
+  position: relative;
+  text-align: center;
+  transition: background-color 0.2s, box-shadow 0.2s, transform 0.15s;
+  vertical-align: middle;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gsi-material-button:hover:not(:disabled) {
+  background-color: #f8fafc;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+}
+
+.gsi-material-button:active:not(:disabled) {
+  transform: scale(0.99);
+}
+
+.gsi-material-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.gsi-material-button-content-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.gsi-material-button-icon {
+  height: 20px;
+  width: 20px;
+  min-width: 20px;
+}

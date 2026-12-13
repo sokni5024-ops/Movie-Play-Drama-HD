@@ -1,0 +1,369 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Authenticated Google user profile with unique AI-generated ID and display name, role, VIP status, and optional Shop Seller access.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uniqueUserId": { "type": "string", "minLength": 3, "maxLength": 32, "pattern": "^[A-Z0-9\\-]+$" },
+        "displayName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "photoURL": { "type": "string", "maxLength": 500 },
+        "role": { "type": "string", "enum": ["user", "admin"] },
+        "isVip": { "type": "boolean" },
+        "vipExpiresAt": { "type": "string", "maxLength": 64 },
+        "isBanned": { "type": "boolean" },
+        "canUpload": { "type": "boolean" },
+        "shopSellerActive": { "type": "boolean" },
+        "shopSellerExpiresAt": { "type": "string", "maxLength": 64 },
+        "shopSellerBlocked": { "type": "boolean" },
+        "walletBalanceUsd": { "type": "number" },
+        "lastUnlockedVideoId": { "type": "string", "maxLength": 128 },
+        "lastSeenNotifMs": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "uniqueUserId", "displayName", "email", "role", "isVip", "isBanned", "lastSeenNotifMs", "createdAt", "updatedAt"]
+    },
+    "AdminMarker": {
+      "title": "Admin Marker",
+      "description": "Explicit RBAC document granting admin privileges to a user UID.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 160 },
+        "grantedBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "grantedBy", "createdAt"]
+    },
+    "Playlist": {
+      "title": "Drama Playlist",
+      "description": "Series or playlist collection backed by Google Drive folder or curated episodes.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "description": { "type": "string", "maxLength": 2000 },
+        "coverUrl": { "type": "string", "maxLength": 200000 },
+        "driveFolderId": { "type": "string", "maxLength": 200 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "isVip": { "type": "boolean" },
+        "episodeCount": { "type": "number" },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "description", "coverUrl", "driveFolderId", "category", "isVip", "episodeCount", "createdBy", "createdAt", "updatedAt"]
+    },
+    "Video": {
+      "title": "Video Episode",
+      "description": "Admin-uploaded or Google Drive-linked video item.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "description": { "type": "string", "maxLength": 4000 },
+        "thumbnailUrl": { "type": "string", "maxLength": 200000 },
+        "driveFileId": { "type": "string", "maxLength": 200 },
+        "driveUrl": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "playbackMode": { "type": "string", "enum": ["drive_embed", "direct_mp4"] },
+        "playlistId": { "type": "string", "maxLength": 128 },
+        "episodeNumber": { "type": "number" },
+        "durationLabel": { "type": "string", "maxLength": 32 },
+        "tags": { "type": "array" },
+        "category": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "contentType": { "type": "string", "enum": ["drama", "short"] },
+        "isVip": { "type": "boolean" },
+        "isPaidEpisode": { "type": "boolean" },
+        "paidPriceUsd": { "type": "number" },
+        "paidPriceKhr": { "type": "number" },
+        "paidCurrency": { "type": "string", "enum": ["USD", "KHR"] },
+        "isAdRequired": { "type": "boolean" },
+        "adPromoUrl": { "type": "string", "maxLength": 1000 },
+        "adSkipDelaySec": { "type": "number" },
+        "views": { "type": "number" },
+        "likesCount": { "type": "number" },
+        "votesCount": { "type": "number" },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "description", "thumbnailUrl", "driveFileId", "driveUrl", "playbackMode", "playlistId", "episodeNumber", "durationLabel", "tags", "category", "isVip", "views", "createdBy", "createdAt", "updatedAt"]
+    },
+    "UnlockedVideo": {
+      "title": "Unlocked Paid Episode",
+      "description": "Record of a paid video/episode unlocked by a user via App Wallet balance or Admin-approved direct payment.",
+      "type": "object",
+      "properties": {
+        "videoId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "amountPaidUsd": { "type": "number" },
+        "amountPaidKhr": { "type": "number" },
+        "currencyUsed": { "type": "string", "enum": ["USD", "KHR"] },
+        "paymentSource": { "type": "string", "enum": ["wallet", "direct_qr"] },
+        "unlockedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["videoId", "userUid", "amountPaidUsd", "amountPaidKhr", "currencyUsed", "paymentSource", "unlockedAt"]
+    },
+    "VideoReaction": {
+      "title": "Video Like & Vote Reaction",
+      "description": "Per-user like and vote state for any drama video or Short clip.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "liked": { "type": "boolean" },
+        "voted": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "liked", "voted", "updatedAt"]
+    },
+    "Comment": {
+      "title": "Video Comment",
+      "description": "Viewer comment posted beneath a video.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "videoId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorUniqueId": { "type": "string", "minLength": 3, "maxLength": 32 },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "authorIsVip": { "type": "boolean" },
+        "text": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "videoId", "authorUid", "authorUniqueId", "authorName", "authorIsVip", "text", "createdAt", "updatedAt"]
+    },
+    "AppSettings": {
+      "title": "App Settings",
+      "description": "Global Admin Manager configuration for Ads, ABA/ACLEDA QR payments, Hero Banner, and Shop Storefront.",
+      "type": "object",
+      "properties": {
+        "vipPriceUsd": { "type": "number" },
+        "vipPriceKhr": { "type": "number" },
+        "abaQrUrl": { "type": "string", "maxLength": 250000 },
+        "abaAccountName": { "type": "string", "maxLength": 100 },
+        "abaAccountNumber": { "type": "string", "maxLength": 64 },
+        "acledaQrUrl": { "type": "string", "maxLength": 250000 },
+        "acledaAccountName": { "type": "string", "maxLength": 100 },
+        "acledaAccountNumber": { "type": "string", "maxLength": 64 },
+        "adsEnabled": { "type": "boolean" },
+        "adsShowToVip": { "type": "boolean" },
+        "adsRecommendApplied": { "type": "boolean" },
+        "adsGlobalCooldownSec": { "type": "number" },
+        "adsMaxPerPage": { "type": "number" },
+        "adsNetworks": { "type": "object" },
+        "adsPlacements": { "type": "array" },
+        "heroBanner": { "type": "object" },
+        "publicAppUrl": { "type": "string", "maxLength": 300 },
+        "adminTelegramUrl": { "type": "string", "maxLength": 300 },
+        "adminContactQrUrl": { "type": "string", "maxLength": 250000 },
+        "shopEnabled": { "type": "boolean" },
+        "shopSellerFeeUsd": { "type": "number" },
+        "shopSellerFeeKhr": { "type": "number" },
+        "shopTitle": { "type": "string", "maxLength": 120 },
+        "shopHeroImageUrl": { "type": "string", "maxLength": 250000 },
+        "shopCustomCategories": { "type": "array" },
+        "sponsors": { "type": "array" },
+        "usdToKhrRate": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["vipPriceUsd", "vipPriceKhr", "abaQrUrl", "abaAccountName", "abaAccountNumber", "acledaQrUrl", "acledaAccountName", "acledaAccountNumber", "adsEnabled", "adsShowToVip", "adsRecommendApplied", "adsGlobalCooldownSec", "adsMaxPerPage", "adsNetworks", "adsPlacements", "updatedAt"]
+    },
+    "PaymentRequest": {
+      "title": "VIP, Shop Seller, Wallet Top-Up or Episode Unlock Payment Request",
+      "description": "Receipt submission uploaded after scanning ABA or ACLEDA QR for VIP, Shop Seller, App Wallet Top-Up, or direct Paid Episode unlock.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userUniqueId": { "type": "string", "minLength": 3, "maxLength": 32 },
+        "userName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "userEmail": { "type": "string", "maxLength": 160 },
+        "bankMethod": { "type": "string", "enum": ["ABA", "ACLEDA"] },
+        "purpose": { "type": "string", "enum": ["vip", "shop_seller", "wallet_topup", "episode_unlock"] },
+        "amountUsd": { "type": "number" },
+        "amountKhr": { "type": "number" },
+        "currencyUsed": { "type": "string", "enum": ["USD", "KHR"] },
+        "targetVideoId": { "type": "string", "maxLength": 128 },
+        "targetVideoTitle": { "type": "string", "maxLength": 180 },
+        "receiptImageUrl": { "type": "string", "minLength": 10, "maxLength": 260000 },
+        "transactionNote": { "type": "string", "maxLength": 300 },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "adminNote": { "type": "string", "maxLength": 300 },
+        "reviewedBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userUid", "userUniqueId", "userName", "userEmail", "bankMethod", "amountUsd", "receiptImageUrl", "transactionNote", "status", "adminNote", "reviewedBy", "createdAt", "updatedAt"]
+    },
+    "ShopProduct": {
+      "title": "Shop Product",
+      "description": "E-commerce product listing posted by VIP users, $0.50 monthly paid sellers, or Admin.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sellerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sellerUniqueId": { "type": "string", "minLength": 3, "maxLength": 32 },
+        "sellerName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "sellerTier": { "type": "string", "enum": ["vip", "monthly_fee", "admin"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "description": { "type": "string", "maxLength": 3000 },
+        "priceUsd": { "type": "number" },
+        "priceKhr": { "type": "number" },
+        "category": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "stock": { "type": "number" },
+        "imageUrl": { "type": "string", "maxLength": 250000 },
+        "contactPhone": { "type": "string", "maxLength": 64 },
+        "contactTelegram": { "type": "string", "maxLength": 120 },
+        "status": { "type": "string", "enum": ["active", "hidden"] },
+        "soldCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "sellerUid", "sellerUniqueId", "sellerName", "sellerTier", "title", "description", "priceUsd", "priceKhr", "category", "stock", "imageUrl", "contactPhone", "contactTelegram", "status", "soldCount", "createdAt", "updatedAt"]
+    },
+    "ShopOrder": {
+      "title": "Shop Order",
+      "description": "Customer order placed in the Movie Play Drama HD Shop.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productTitle": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "productImageUrl": { "type": "string", "maxLength": 250000 },
+        "quantity": { "type": "number" },
+        "unitPriceUsd": { "type": "number" },
+        "totalUsd": { "type": "number" },
+        "totalKhr": { "type": "number" },
+        "buyerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "buyerUniqueId": { "type": "string", "minLength": 3, "maxLength": 32 },
+        "buyerName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "buyerPhone": { "type": "string", "minLength": 4, "maxLength": 64 },
+        "shippingAddress": { "type": "string", "minLength": 2, "maxLength": 400 },
+        "paymentMethod": { "type": "string", "enum": ["COD", "ABA", "ACLEDA"] },
+        "paymentProofNote": { "type": "string", "maxLength": 300 },
+        "sellerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sellerName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "shipping", "completed", "cancelled"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "productId", "productTitle", "productImageUrl", "quantity", "unitPriceUsd", "totalUsd", "totalKhr", "buyerUid", "buyerUniqueId", "buyerName", "buyerPhone", "shippingAddress", "paymentMethod", "paymentProofNote", "sellerUid", "sellerName", "status", "createdAt", "updatedAt"]
+    },
+    "NotificationItem": {
+      "title": "App Notification",
+      "description": "Notification for new videos, VIP approvals, Shop Seller approvals, and shop orders.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "targetScope": { "type": "string", "enum": ["all", "admin", "user"] },
+        "targetUid": { "type": "string", "maxLength": 128 },
+        "type": { "type": "string", "enum": ["new_video", "new_episode", "vip_approved", "vip_rejected", "payment_submitted", "shop_seller_approved", "shop_seller_rejected", "shop_order_placed", "wallet_topup_approved", "wallet_topup_rejected", "episode_unlock_approved", "episode_unlock_rejected"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "message": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "videoId": { "type": "string", "maxLength": 128 },
+        "playlistId": { "type": "string", "maxLength": 128 },
+        "thumbnailUrl": { "type": "string", "maxLength": 200000 },
+        "actorName": { "type": "string", "maxLength": 80 },
+        "actorUniqueId": { "type": "string", "maxLength": 32 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "targetScope", "targetUid", "type", "title", "message", "videoId", "playlistId", "thumbnailUrl", "actorName", "actorUniqueId", "createdAt"]
+    },
+    "SupportChat": {
+      "title": "Support Chat Thread",
+      "description": "In-app support conversation thread between a viewer and Admin Manager.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uniqueUserId": { "type": "string", "minLength": 3, "maxLength": 32, "pattern": "^[A-Z0-9\\-]+$" },
+        "userName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "userEmail": { "type": "string", "maxLength": 160 },
+        "lastMessage": { "type": "string", "maxLength": 600 },
+        "lastSenderRole": { "type": "string", "enum": ["user", "admin"] },
+        "unreadForAdmin": { "type": "number" },
+        "unreadForUser": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "uniqueUserId", "userName", "userEmail", "lastMessage", "lastSenderRole", "unreadForAdmin", "unreadForUser", "createdAt", "updatedAt"]
+    },
+    "SupportChatMessage": {
+      "title": "Support Chat Message",
+      "description": "Individual message inside a user-admin support chat thread.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "chatUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "senderUniqueId": { "type": "string", "minLength": 3, "maxLength": 32, "pattern": "^[A-Z0-9\\-]+$" },
+        "senderRole": { "type": "string", "enum": ["user", "admin"] },
+        "text": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "chatUid", "senderUid", "senderName", "senderUniqueId", "senderRole", "text", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Registered Google-authenticated user profiles with unique AI IDs, VIP state, App Wallet balance, and Shop Seller state."
+    },
+    "/users/{userId}/unlockedVideos/{videoId}": {
+      "schema": { "$ref": "#/entities/UnlockedVideo" },
+      "description": "Per-user unlocked paid episodes/videos paid via App Wallet balance or Admin-approved direct QR payment."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminMarker" },
+      "description": "Explicit RBAC markers for Admin Managers."
+    },
+    "/playlists/{playlistId}": {
+      "schema": { "$ref": "#/entities/Playlist" },
+      "description": "Curated Drama/Video playlists and series."
+    },
+    "/videos/{videoId}": {
+      "schema": { "$ref": "#/entities/Video" },
+      "description": "Public and VIP video entries sourced from Google Drive."
+    },
+    "/videos/{videoId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/Comment" },
+      "description": "Viewer comments on a video."
+    },
+    "/videos/{videoId}/reactions/{reactionUid}": {
+      "schema": { "$ref": "#/entities/VideoReaction" },
+      "description": "Per-user Like and Vote toggles for a video or Short clip."
+    },
+    "/appSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/AppSettings" },
+      "description": "Singleton Admin Manager configuration (Ads, QR Payment, Hero Banner, and Shop Settings)."
+    },
+    "/paymentRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/PaymentRequest" },
+      "description": "User-submitted ABA/ACLEDA VIP and $0.50 Shop Seller payment receipts awaiting admin approval."
+    },
+    "/shopProducts/{productId}": {
+      "schema": { "$ref": "#/entities/ShopProduct" },
+      "description": "Marketplace product listings posted by VIP members, $0.50 monthly paid sellers, or Admin."
+    },
+    "/shopOrders/{orderId}": {
+      "schema": { "$ref": "#/entities/ShopOrder" },
+      "description": "Customer orders placed in the marketplace shop."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/NotificationItem" },
+      "description": "Notifications for new releases, VIP status updates, Shop seller approvals, and order alerts."
+    },
+    "/supportChats/{chatUid}": {
+      "schema": { "$ref": "#/entities/SupportChat" },
+      "description": "In-app support chat threads between each user and Admin."
+    },
+    "/supportChats/{chatUid}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/SupportChatMessage" },
+      "description": "Messages inside an in-app support chat thread."
+    }
+  }
+}

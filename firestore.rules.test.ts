@@ -1,0 +1,50 @@
+// Security rule test vectors verifying the Dirty Dozen payloads against DRAFT_firestore.rules / firestore.rules
+export const DIRTY_DOZEN_CASES = [
+  {
+    name: 'Self-Admin Escalation on user creation',
+    collection: 'users/user_123',
+    operation: 'create',
+    auth: { uid: 'user_123', email: 'viewer@gmail.com', email_verified: true },
+    payload: { role: 'admin', isVip: false },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: 'Self-VIP Bypass on user update',
+    collection: 'users/user_123',
+    operation: 'update',
+    auth: { uid: 'user_123', email: 'viewer@gmail.com', email_verified: true },
+    payload: { isVip: true },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: 'Cross-User PII List Scrape',
+    collection: 'users',
+    operation: 'list',
+    auth: { uid: 'user_123', email: 'viewer@gmail.com', email_verified: true },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: 'Viewer Video Upload Attempt',
+    collection: 'videos/vid_01',
+    operation: 'create',
+    auth: { uid: 'user_123', email: 'viewer@gmail.com', email_verified: true },
+    payload: { id: 'vid_01', title: 'Unauthorized Upload' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: 'Pre-Approved Payment Request Injection',
+    collection: 'paymentRequests/pay_01',
+    operation: 'create',
+    auth: { uid: 'user_123', email: 'viewer@gmail.com', email_verified: true },
+    payload: { id: 'pay_01', userUid: 'user_123', status: 'approved' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: 'Non-Admin Broadcast Notification Spoof',
+    collection: 'notifications/notif_01',
+    operation: 'create',
+    auth: { uid: 'user_123', email: 'viewer@gmail.com', email_verified: true },
+    payload: { id: 'notif_01', targetScope: 'all', type: 'new_video' },
+    expected: 'PERMISSION_DENIED',
+  },
+];
